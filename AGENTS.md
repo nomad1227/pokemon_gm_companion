@@ -1,6 +1,6 @@
 # AGENTS.md — mandatory project instructions
 
-Planning handoff v0.1 · 2026-12-04. **Implementation is NOT authorized yet.** The owner has approved planning decisions and delivery of these specifications, not execution of milestone 1. Do not initialize a repository, install dependencies, create application files, run migrations, or modify live data until explicitly authorized. Read `docs/PROGRESS.md` first. These are planning documents, not evidence of working software.
+Planning handoff v0.1 · 2026-12-04. The owner has authorized Milestone 1 only. Read `docs/PROGRESS.md` first. Do not start subsequent milestones without explicit authorization. Do not modify live data or run live migrations without specific authorization and a verified backup. The planning documents are not evidence that later features exist.
 
 ## Read before working
 Read PROJECT_OVERVIEW, REQUIREMENTS, DECISIONS, ROADMAP and PROGRESS in `docs/`, plus the relevant domain documents. Confirm the current approved milestone and task. Confirm the working tree, environment and database destination before any write. Treat approved requirements as binding; proposed technical details and OPEN items are not permission to invent requirements. Later explicit owner decisions supersede earlier proposals; record changes and update the affected specification. If documents disagree, stop the affected work, report the conflict and get owner approval. Do not interpret examples as production facts.

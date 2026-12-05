@@ -2,10 +2,10 @@
 
 Version 0.1 · December 4, 2026
 
-A private, locally hosted browser companion for a physical Pokémon tabletop RPG campaign. This archive contains **14 Markdown planning documents only**. It is not an application, installer, repository scaffold or completed technical audit. The owner has approved the workflow and package; development has not been authorized.
+A private, locally hosted browser companion for a physical Pokémon tabletop RPG campaign. The owner has authorized Milestone 1, and this repository now contains an initial local development foundation as well as the planning documents. It is not yet a playable application or a completed technical audit.
 
 ## Start here
-Read `AGENTS.md`, then `docs/PROJECT_OVERVIEW.md`, `docs/PROGRESS.md` and `docs/ROADMAP.md`. The owner should review the package and unresolved items before authorizing implementation. Codex must observe the authorization boundary in AGENTS.md.
+Read `docs/PROGRESS.md`, `AGENTS.md`, `docs/PROJECT_OVERVIEW.md` and `docs/ROADMAP.md`. Codex must observe the authorization and safety boundaries in AGENTS.md.
 
 | Document | Role |
 |---|---|
@@ -25,4 +25,17 @@ Read `AGENTS.md`, then `docs/PROJECT_OVERVIEW.md`, `docs/PROGRESS.md` and `docs/
 | README.md | Package guide; eventual operating guide |
 
 ## Future operating documentation
-Installation, startup/shutdown, network access, routine maintenance, backup and restore instructions will be written and tested during implementation. No commands are provided yet by design. Source assets and campaign records are intentionally not bundled; keep original files and credentials in a protected location separate from Git. Source references are recorded in MIGRATION_PLAN.
+For the local development foundation on this machine, from the project directory run:
+
+```bash
+.venv/bin/python manage.py runserver
+```
+
+Visit http://127.0.0.1:8000/ on the same laptop. Stop the server with Ctrl+C in the terminal. This is a development-only page: do not use real accounts or campaign data. To run the automated checks:
+
+```bash
+.venv/bin/python manage.py check
+.venv/bin/python manage.py test
+```
+
+The virtual environment uses the pinned packages in `requirements.txt`. Full operating, LAN, backup and restore instructions will be written and tested in later milestones. Source assets and campaign records are intentionally not bundled; keep original files and credentials in a protected location separate from Git. Source references are recorded in MIGRATION_PLAN.
