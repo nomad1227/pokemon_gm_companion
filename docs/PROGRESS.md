@@ -1,9 +1,9 @@
 # Project progress and handoff status
 
-Date: 2026-12-04 · **17/17 foundational planning stages discussed and approved at the decision level. The owner authorized M1 only.** The repository existed before implementation and M1 is underway on a dedicated branch. The planning package is not a fully audited migration plan.
+Date: 2026-12-04 · **17/17 foundational planning stages discussed and approved at the decision level. The owner formally approved M1 after manual inspection and verification of the automated tests.** M2 implementation is not authorized. The planning package is not a fully audited migration plan.
 
 ## Completed planning
-Discovery, initial workbook/script analysis, high-level requirements, gameplay rules, scope/MVP, UX, stack, logical data model, modular architecture, rules design, printing, migration, authentication/security/backups, testing, 12-milestone roadmap, Codex workflow. All 14 documents created. GM workbook metadata, representative row formulas and all 830 named rows of move metadata A:K rechecked read-only during handoff; findings in RULES_ENGINE. Original sources not modified. No test application exists.
+Discovery, initial workbook/script analysis, high-level requirements, gameplay rules, scope/MVP, UX, stack, logical data model, modular architecture, rules design, printing, migration, authentication/security/backups, testing, 12-milestone roadmap, Codex workflow. All 14 planning documents created. GM workbook metadata, representative row formulas and all 830 named rows of move metadata A:K rechecked read-only during handoff; findings in RULES_ENGINE. Original sources not modified. M1 provides a development foundation and tests.
 
 ## Open gates and ownership
 | Gate | Open work | Required before |
@@ -22,12 +22,23 @@ Discovery, initial workbook/script analysis, high-level requirements, gameplay r
 Gates block dependent implementation or deployment, not all of M1. Some are ordinary technical choices, others require GM decision. The formula audit is partial. M1 adds a development-only foundation and tests; no campaign models, PDF generation, migration, real data or deployment exists. No source assets are bundled. Source links in MIGRATION_PLAN are provided by owner and may require access.
 
 ## Optional development tooling (D-194)
-Owner approved optional local AI assistance as a secondary development tool when Codex Plus usage is exhausted. The owner deferred evaluation until after the core foundation and instructed that no additional models be downloaded now. Hardware performance, model choice and tool compatibility remain unverified. This adds no mandatory gate, cost, application dependency or scope change.
+The owner reports the following completed benchmark; these are owner-reported results, not measurements independently repeated by Codex:
+
+| Model | Speed | Total response time | Result and limitations |
+|---|---:|---:|---|
+| Qwen3.5:4b | 4.47 tokens/s | Approximately 4 min 56 sec | Correct core calculation and comprehensive valid-input coverage; exception tests were inconsistent and Boolean validation insufficient. |
+| Qwen2.5-coder:7b | 3.34 tokens/s | Approximately 3 min 27 sec | Correct core calculation; input validation was inadequate and exception tests unreliable. |
+
+Hosted Codex remains the primary agent. Local models may assist with narrow tasks under AGENTS.md; autonomous local agent integration is deferred. Qwen3.5:4b is the preferred candidate for further evaluation. Do not install additional models or development tools. The benchmark does not establish broader reliability, context capacity or integration compatibility. Local AI remains optional, not an application dependency or milestone gate.
 
 ## M1 foundation and validation
 The dedicated `milestone-1-initialization` branch contains a local-only Django foundation, pinned dependencies, project-local virtual environment configuration, basic template/CSS, fixed development data paths and an in-memory test database. No live settings are provided. The server rejects non-local bind addresses. Development paths reject symlinks and the database rejects multiple hard links. The initial page is a foundation status page, not a campaign feature. Git ignores the local environment, databases, common private source/asset formats and generated files.
 
-On Python 3.12.3, `.venv/bin/python manage.py check` passed, `.venv/bin/python manage.py test --verbosity 1` passed all 9 tests, and `.venv/bin/python -m pip check` found no broken requirements. The local server returned HTTP 200 for the page and stylesheet; a graphical browser/device review was not performed. The server was stopped after the check. Django 5.2.20, asgiref 3.13.0 and sqlparse 0.6.1 are installed in `.venv`. No real campaign data, migration, account or production configuration was used. Local AI evaluation remains deferred by the owner. Review and approval at the M1 checkpoint remain outstanding.
+On Python 3.12.3, `.venv/bin/python manage.py check` passed, `.venv/bin/python manage.py test --verbosity 1` passed all 9 tests, and `.venv/bin/python -m pip check` found no broken requirements. The local server returned HTTP 200 for the page and stylesheet and was stopped after the check. The owner subsequently inspected the application, verified the automated tests and formally approved M1. Django 5.2.20, asgiref 3.13.0 and sqlparse 0.6.1 are installed in `.venv`. No real campaign data, migration, account or production configuration was used.
+
+The closure review removed private source links and example campaign identifiers from current tracked documents. Those references remain in pre-existing Git history; history has not been rewritten. Recover source locations from the owner's private records when needed.
+
+Closure verification reran `.venv/bin/python manage.py check` and the full `.venv/bin/python manage.py test --verbosity 2` suite: system checks passed and all 9 tests passed. `.venv/bin/python -m pip check` reported no broken requirements; installed packages match the three pinned versions. Tracked paths and common credential patterns were reviewed, and the virtual environment, development database, private directory, backup archive and environment file were confirmed ignored. This review is not a guarantee against every possible secret.
 
 ## Next authorized task
-Owner review of the M1 checkpoint. Do not merge, push or begin M2 without approval.
+M1 closure, including the merge, annotated tag and push, was explicitly authorized. Stop after closure; do not begin M2 without separate authorization.

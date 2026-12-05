@@ -2,7 +2,7 @@
 
 Version 0.1 · December 4, 2026
 
-A private, locally hosted browser companion for a physical Pokémon tabletop RPG campaign. The owner has authorized Milestone 1, and this repository now contains an initial local development foundation as well as the planning documents. It is not yet a playable application or a completed technical audit.
+A private, locally hosted browser companion for a physical Pokémon tabletop RPG campaign. The owner has approved Milestone 1, and this repository contains an initial local development foundation as well as the planning documents. Milestone 2 is not yet authorized. It is not yet a playable application or a completed technical audit.
 
 ## Start here
 Read `docs/PROGRESS.md`, `AGENTS.md`, `docs/PROJECT_OVERVIEW.md` and `docs/ROADMAP.md`. Codex must observe the authorization and safety boundaries in AGENTS.md.
@@ -38,4 +38,4 @@ Visit http://127.0.0.1:8000/ on the same laptop. Stop the server with Ctrl+C in 
 .venv/bin/python manage.py test
 ```
 
-The virtual environment uses the pinned packages in `requirements.txt`. Full operating, LAN, backup and restore instructions will be written and tested in later milestones. Source assets and campaign records are intentionally not bundled; keep original files and credentials in a protected location separate from Git. Source references are recorded in MIGRATION_PLAN.
+The virtual environment uses the pinned packages in `requirements.txt`. Full operating, LAN, backup and restore instructions will be written and tested in later milestones. Source assets and campaign records are intentionally not bundled; keep original files, private source locations and credentials in a protected location separate from Git. Source descriptions are recorded in MIGRATION_PLAN.

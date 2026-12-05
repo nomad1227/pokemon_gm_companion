@@ -1,6 +1,6 @@
 # Approved development roadmap
 
-12 milestones approved; no dates, quality over speed. Each milestone broken into small testable tasks by Codex when authorized. No placeholders instead of accepted functionality, no advancing without GM approval and passing tests. New scope in backlog. Security/testing incorporated from start, not postponed. The owner has authorized M1 only; see PROGRESS for current status.
+12 milestones approved; no dates, quality over speed. Each milestone broken into small testable tasks by Codex when authorized. No placeholders instead of accepted functionality, no advancing without GM approval and passing tests. New scope in backlog. Security/testing incorporated from start, not postponed. The owner has formally approved M1; M2 requires separate authorization. See PROGRESS for current status.
 
 | Milestone | Deliverables and dependencies | Acceptance gate |
 |---|---|---|
@@ -20,7 +20,7 @@
 M1–4 foundation; M5–8 playable feature build; M9–10 readiness/MVP; M11–12 full replacement. Dependencies largely sequential; small overlaps within approved milestone allowed if needed. M11 Pokémon print may wait for template; any split/cutover scope change needs GM approval. No real campaign records used before approval, backup and security gate.
 
 ## Optional M1 development tooling (D-194)
-Evaluate a local AI fallback (Ollama with compatible Codex CLI local provider or Aider) when M1 is authorized. Benchmark a small quantized model on the existing laptop, check local-only operation and task/tool reliability, and establish a restricted branch-based handoff following AGENTS.md. This is optional, not an M1 acceptance gate or an application dependency; all 12 milestones, scope and acceptance gates remain unchanged.
+The owner completed an initial local-model benchmark; results and limitations are in PROGRESS. Hosted Codex remains primary, autonomous local integration is deferred, and no additional models or tools are to be installed. Local assistance remains optional and subject to AGENTS.md; all milestone scope and acceptance gates remain unchanged.
 
 ## Standard milestone cycle
 Read specs/current state → plan bounded task → implement → targeted and regression tests → resolve failures → document decisions/progress → local Git checkpoint → GM review → approved merge/tag → next milestone authorization. Agent may decide ordinary implementation details, not gameplay/scope/stack/cost/security changes. Report tests actually run, defects, independent decisions and next step. See AGENTS.

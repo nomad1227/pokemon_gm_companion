@@ -5,16 +5,16 @@ Confirmed: original Google Sheets, Apps Scripts and master templates are not alt
 ## Source register
 | Source | Locator / status | Use |
 |---|---|---|
-| GM Database | https://docs.google.com/spreadsheets/d/1esO_WvhyC92B2JAYN0n9RjZVkjjU110hZ_vczKsCbOU/edit | authoritative reference, assigned Pokémon, IDs, badges |
-| Master Player Deck | https://docs.google.com/spreadsheets/d/11o2dPjQ8bhUGHodgJhvl3cwU6R2PoQQhQhmtEHl9x4/edit | structural/formula reference, not live data |
-| Populated deck (Dusty) | https://docs.google.com/spreadsheets/d/1YYC7OwrsXUoLA3O-_bMp7AjWfPQzgddJ_S3UWIK-vCo/edit | representative player data; previously inspected |
+| GM Database | Obtain location from owner | authoritative reference, assigned Pokémon, IDs, badges |
+| Master Player Deck | Obtain location from owner | structural/formula reference, not live data |
+| Previously inspected populated deck | Obtain location from owner | representative player data; previously inspected |
 | Other two populated decks | export required; not directly inspected | trainer/player-maintained Pokémon data |
 | Apps Scripts | code.gs, artwork.gs, securePlayerDecks.gs (supplied as text) | legacy behavior reference, not executable migration dependencies |
 | Printable trainer templates | trainer-sheet-1-weathered.svg, trainer-sheet-2-weathered.svg | original print-only assets; not bundled |
 | Pokémon printable template | in development | deferred |
 | Obsidian vault | separate | no import requirement |
 
-Source links are private references; do not publish. GM metadata rechecked 2026-12-04. Tabs: Cover, Pokedex, Move Dex, Player Pokémon, Weather, NPC Dex, Roll Initiative, Battle Control Deck, Badges, Players, _Combat Data, _Player Status, _Badge Awards, _NPC Options, _Move Stat Options. Weather/Battle Control Deck/NPC Dex/Roll Initiative/_NPC Options excluded; assess useful hidden calculation metadata regardless of obsolete names. Master tabs Cover, Character Sheet, Current Party, Pokémon Sheet, Trophy Case; populated example includes Manny individual tab. Trophy Case excluded. Previous analysis found three registered players. Do not assume this count is current at migration.
+Source links are private references; keep them outside tracked files. Obtain locations from the owner before source work. GM metadata rechecked 2026-12-04. Tabs: Cover, Pokedex, Move Dex, Player Pokémon, Weather, NPC Dex, Roll Initiative, Battle Control Deck, Badges, Players, _Combat Data, _Player Status, _Badge Awards, _NPC Options, _Move Stat Options. Weather/Battle Control Deck/NPC Dex/Roll Initiative/_NPC Options excluded; assess useful hidden calculation metadata regardless of obsolete names. Master tabs Cover, Character Sheet, Current Party, Pokémon Sheet, Trophy Case; the populated example includes an individual Pokémon tab. Trophy Case excluded. Previous analysis found three registered players. Do not assume this count is current at migration.
 
 ## Field mapping (initial, not exhaustive)
 | Destination | Source and authority |
