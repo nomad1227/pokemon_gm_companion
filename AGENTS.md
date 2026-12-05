@@ -13,6 +13,18 @@ Read PROJECT_OVERVIEW, REQUIREMENTS, DECISIONS, ROADMAP and PROGRESS in `docs/`,
 - No unapproved rules, new features, stack changes, major dependencies, recurring costs, external runtime services or public exposure. No VTT, dice engine, automated combat, weather, initiative, NPC Dex or Trophy Case. Record new ideas in BACKLOG; ask before expanding scope.
 - No fake completion, silent data coercion, unverified claims or unexplained placeholders. Resolve regressions before new work. Preserve existing valid tests; a test change needs an explained requirement correction, not convenience.
 
+### Python environment management
+
+- Create and maintain a dedicated project-local `.venv` virtual environment.
+- All project-specific Python dependencies must be installed within the virtual environment.
+- All Python application commands, Django management commands and automated tests must use the virtual environment's Python interpreter.
+- Never install project dependencies into the system Python environment.
+- Never use `sudo pip` or `--break-system-packages`.
+- Exclude `.venv/` from Git version control.
+- Maintain reproducible dependency specifications.
+- Configure VS Code to use the project's virtual environment interpreter.
+- These requirements apply equally to Codex and any local AI development assistant.
+
 ## Authorized work cycle (after owner authorizes implementation)
 1. Read context, inspect Git and verify development environment. Identify narrow next task within approved milestone and acceptance criteria. Surface blockers, proposed decisions and risks before affected work.
 2. Implement only approved scope. Ordinary design details, code, tests, bug fixes, modest refactors and local checkpoints are autonomous within constraints. Request approval for significant dependencies, requirements or gameplay changes, visual redesign, architecture, costs, remote pushes and major merges.
