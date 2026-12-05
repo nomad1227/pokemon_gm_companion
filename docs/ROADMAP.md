@@ -1,6 +1,6 @@
 # Approved development roadmap
 
-12 milestones approved; no dates, quality over speed. Each milestone broken into small testable tasks by Codex when authorized. No placeholders instead of accepted functionality, no advancing without GM approval and passing tests. New scope in backlog. Security/testing incorporated from start, not postponed. The owner has formally approved M1; M2 implementation is authorized and in progress; M2 owner acceptance remains required. See PROGRESS for current status.
+12 milestones approved; no dates, quality over speed. Each milestone broken into small testable tasks by Codex when authorized. No placeholders instead of accepted functionality, no advancing without GM approval and passing tests. New scope in backlog. Security/testing incorporated from start, not postponed. The owner has formally approved M1 and M2; M3 requires separate authorization. See PROGRESS for current status.
 
 | Milestone | Deliverables and dependencies | Acceptance gate |
 |---|---|---|

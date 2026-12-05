@@ -2,7 +2,7 @@
 
 Version 0.1 · December 4, 2026
 
-A private, locally hosted browser companion for a physical Pokémon tabletop RPG campaign. The owner has approved Milestone 1, and this repository contains an initial local development foundation as well as the planning documents. Milestone 2 implementation is authorized and in progress; owner acceptance is pending. It is not yet a playable application or a completed technical audit.
+A private, locally hosted browser companion for a physical Pokémon tabletop RPG campaign. The owner has approved Milestones 1 and 2, including the local development foundation, accounts and trainer ownership. Milestone 3 requires separate authorization. It is not yet a playable application or a completed technical audit.
 
 ## Start here
 Read `docs/PROGRESS.md`, `AGENTS.md`, `docs/PROJECT_OVERVIEW.md` and `docs/ROADMAP.md`. Codex must observe the authorization and safety boundaries in AGENTS.md.

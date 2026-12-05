@@ -1,6 +1,6 @@
 # Project progress and handoff status
 
-Date: 2026-12-04 · **17/17 foundational planning stages discussed and approved at the decision level. The owner formally approved M1 after manual inspection and verification of the automated tests.** The owner authorized M2 implementation on the dedicated branch; M2 is in progress and has not been accepted. The planning package is not a fully audited migration plan.
+Date: 2026-12-04 · **17/17 foundational planning stages discussed and approved at the decision level. The owner formally approved M1 and M2 after manual review.** M2 closure is authorized; M3 requires separate authorization. The planning package is not a fully audited migration plan.
 
 ## Completed planning
 Discovery, initial workbook/script analysis, high-level requirements, gameplay rules, scope/MVP, UX, stack, logical data model, modular architecture, rules design, printing, migration, authentication/security/backups, testing, 12-milestone roadmap, Codex workflow. All 14 planning documents created. GM workbook metadata, representative row formulas and all 830 named rows of move metadata A:K rechecked read-only during handoff; findings in RULES_ENGINE. Original sources not modified. M1 provides a development foundation and tests.
@@ -41,16 +41,20 @@ The closure review removed private source links and example campaign identifiers
 Closure verification reran `.venv/bin/python manage.py check` and the full `.venv/bin/python manage.py test --verbosity 2` suite: system checks passed and all 9 tests passed. `.venv/bin/python -m pip check` reported no broken requirements; installed packages match the three pinned versions. Tracked paths and common credential patterns were reviewed, and the virtual environment, development database, private directory, backup archive and environment file were confirmed ignored. This review is not a guarantee against every possible secret.
 
 ## Current authorized task
-M1 closure was completed. M2 implementation is authorized on its dedicated branch; stop for owner acceptance at the M2 checkpoint and do not begin M3 without separate authorization.
+M1 closure is complete. The owner approved M2 after successful manual acceptance testing and authorized its closure, including merge, tag and push. Stop after closure; do not begin M3 without separate authorization.
 
-## M2 implementation in progress — 2026-12-04
-Owner approved the seven M2 planning decisions and authorized implementation on `milestone-2-database-authentication`. Before changes the working tree was clean, the fixed local development SQLite file was zero bytes with no tables or migration history, and no existing database needed deletion or replacement. Initial account and trainer migrations have been applied to this development database. The final full run passed 26 tests, including the original 9; owner acceptance remains pending. No live data or original sources were accessed.
+## M2 implementation and acceptance — 2026-12-04
+Owner approved the seven M2 planning decisions and authorized implementation on `milestone-2-database-authentication`. Before changes the working tree was clean, the fixed local development SQLite file was zero bytes with no tables or migration history, and no existing database needed deletion or replacement. Initial account and trainer migrations have been applied to this development database. The implementation full run passed 26 tests, including the original 9; the owner subsequently completed successful manual acceptance testing and formally approved M2. No live data or original sources were accessed.
 
 ### M2 validation and owner review
 
 - `.venv/bin/python manage.py migrate --noinput`: applied Django auth/contenttypes/sessions and initial accounts/trainers migrations to the pre-existing empty isolated development database. `showmigrations accounts trainers sessions` showed the initial migrations applied.
 - `.venv/bin/python manage.py check`: passed; `.venv/bin/python manage.py makemigrations --check --dry-run`: no changes; `.venv/bin/python -m pip check`: no broken requirements.
 - `.venv/bin/python manage.py test --verbosity 1`: 26 tests passed in the isolated in-memory test database, including the nine M1 tests.
-- Local server startup attempted on `127.0.0.1:8000` but the sandbox denied binding (`Operation not permitted`); no visual browser review was possible. Django's test client exercises the implemented forms and request flows, including CSRF. Owner manual review is still needed.
-- No live data or original sources accessed; no new dependency or production configuration introduced. The initial development database contains schema only; synthetic accounts may be created by the owner using README instructions.
-- Outstanding: owner M2 acceptance; final session expiry, trusted TLS, firewall and backups before real accounts; legacy identifiers/source mappings before migration; archived trainer restoration and Pokémon effects before dependent work. No M3 work is authorized.
+- Local server startup attempted on `127.0.0.1:8000` but the sandbox denied binding (`Operation not permitted`); no visual browser review was possible. Django's test client exercises the implemented forms and request flows, including CSRF. The owner subsequently completed manual acceptance testing and reported that all implemented functionality works as expected.
+- No live data or original sources accessed; no new dependency or production configuration introduced. At implementation handoff the development database contained schema only; the owner was given instructions to create synthetic accounts for review.
+- Outstanding: final session expiry, trusted TLS, firewall and backups before real accounts; legacy identifiers/source mappings before migration; archived trainer restoration and Pokémon effects before dependent work. No M3 work is authorized.
+
+### M2 closure verification — 2026-12-04
+
+The owner reports successful manual acceptance testing of all implemented functionality and formally approved Milestone 2, including its closure, merge, annotated tag and push. Closure regression `.venv/bin/python manage.py test --verbosity 2` passed all 26 tests, including the nine M1 tests, in an in-memory test database. `.venv/bin/python manage.py check` passed; `.venv/bin/python manage.py makemigrations --check --dry-run` reported no changes; `.venv/bin/python -m pip check` found no broken requirements. Tracked paths and common credential patterns were reviewed; local databases, virtual environment and generated/private paths are ignored. This review cannot guarantee the absence of every secret or private item. Historical private source references noted in the M1 closure record remain in earlier Git history; history was not rewritten. No M3 implementation, live data access, live migration or deployment is authorized.
