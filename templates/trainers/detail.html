@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ trainer.name }}</h1>
+{% if user.is_gm %}<p>Owner: {{ trainer.owner.username }}{% if trainer.archived %} — archived{% endif %}</p>
+{% if not trainer.archived %}<p><a href="{% url 'trainer_edit' trainer.pk %}">Edit or reassign</a></p>
+<form method="post" action="{% url 'trainer_archive' trainer.pk %}">{% csrf_token %}<button type="submit">Archive trainer</button></form>{% endif %}{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Account management</h1>
+<p><a href="{% url 'account_create' %}">Create player account</a></p>
+<ul>{% for account in accounts %}<li>{{ account.username }} — {{ account.get_role_display }} — {% if account.is_active %}active{% else %}disabled{% endif %}
+{% if account.role == 'player' %}
+<a href="{% url 'password_reset' account.pk %}">Reset password</a>
+<form method="post" action="{% url 'account_action' account.pk 'revoke' %}">{% csrf_token %}<button type="submit">Revoke sessions</button></form>
+{% if account.is_active %}<form method="post" action="{% url 'account_action' account.pk 'disable' %}">{% csrf_token %}<button type="submit">Disable</button></form>{% else %}<form method="post" action="{% url 'account_action' account.pk 'enable' %}">{% csrf_token %}<button type="submit">Enable</button></form>{% endif %}
+{% endif %}</li>{% empty %}<li>No accounts.</li>{% endfor %}</ul>
+{% endblock %}

@@ -7,6 +7,15 @@
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
 </head>
 <body>
+  <nav class="container" aria-label="Main navigation">
+    <a href="/">Home</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'trainer_list' %}">Trainers</a>
+      {% if user.is_gm %}<a href="{% url 'account_list' %}">Accounts</a>{% endif %}
+      <span>Signed in as {{ user.username }} ({{ user.get_role_display }})</span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+    {% else %}<a href="{% url 'login' %}">Log in</a>{% endif %}
+  </nav>
   <main class="container">{% block content %}{% endblock %}</main>
 </body>
 </html>

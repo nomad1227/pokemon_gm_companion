@@ -19,3 +19,9 @@ Confirmed automatic startup, graceful shutdown, daily while running, pre-update 
 
 ## Print boundary (post-MVP)
 Use authorized record snapshot and same effective calculations → field preferences → copy master SVG → populate mapped fields → render PDF locally. Inkscape CLI preferred candidate, CairoSVG/ReportLab alternatives; choose after fidelity tests. Original never modified. Validate dimensions, fonts, clipping, asset embedding, continuation pages and long content. See DESIGN_SYSTEM for print UX. No print tooling selected yet.
+
+## M2 implementation boundary
+
+`accounts` owns the custom user, local login and GM-only player-account actions; `trainers` owns the minimal trainer and access-controlled views. Django authentication, password validation, CSRF and database-backed sessions are used. No Django admin or interface to promote, demote or disable a GM is exposed. GM access checks the active account and GM role, not Django administrative flags. The fixed M1 development paths, local-only server and in-memory test database remain.
+
+Development sessions persist for two weeks, use HTTP-only SameSite=Lax cookies and are invalidated by account-wide version changes. This is a temporary local development setting, not approval of a production expiry or a substitute for HTTPS. Secure cookies, trusted LAN TLS, firewall, production secrets, session expiry and backup/restore remain open production gates before real accounts or data.

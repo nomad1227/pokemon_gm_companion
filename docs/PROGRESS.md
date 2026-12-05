@@ -1,6 +1,6 @@
 # Project progress and handoff status
 
-Date: 2026-12-04 · **17/17 foundational planning stages discussed and approved at the decision level. The owner formally approved M1 after manual inspection and verification of the automated tests.** M2 implementation is not authorized. The planning package is not a fully audited migration plan.
+Date: 2026-12-04 · **17/17 foundational planning stages discussed and approved at the decision level. The owner formally approved M1 after manual inspection and verification of the automated tests.** The owner authorized M2 implementation on the dedicated branch; M2 is in progress and has not been accepted. The planning package is not a fully audited migration plan.
 
 ## Completed planning
 Discovery, initial workbook/script analysis, high-level requirements, gameplay rules, scope/MVP, UX, stack, logical data model, modular architecture, rules design, printing, migration, authentication/security/backups, testing, 12-milestone roadmap, Codex workflow. All 14 planning documents created. GM workbook metadata, representative row formulas and all 830 named rows of move metadata A:K rechecked read-only during handoff; findings in RULES_ENGINE. Original sources not modified. M1 provides a development foundation and tests.
@@ -19,7 +19,7 @@ Discovery, initial workbook/script analysis, high-level requirements, gameplay r
 | G-09 | Evolution allowed fields/authorization scope, future Pokémon template, SVG population and renderer fidelity, print overflow/inventory mapping. | M11; Pokémon template not MVP blocker |
 | G-10 | Fresh final snapshots, all approved retained features, migration report, backup, owner cutover. | M12 |
 
-Gates block dependent implementation or deployment, not all of M1. Some are ordinary technical choices, others require GM decision. The formula audit is partial. M1 adds a development-only foundation and tests; no campaign models, PDF generation, migration, real data or deployment exists. No source assets are bundled. Source links in MIGRATION_PLAN are provided by owner and may require access.
+Gates block dependent implementation or deployment, not all of M1. Some are ordinary technical choices, others require GM decision. The formula audit is partial. M1 added a development-only foundation and tests. M2 adds a minimal trainer model and database migrations; no Pokémon models, campaign import, PDF generation, real data or deployment exists. No source assets are bundled. Source links in MIGRATION_PLAN are provided by owner and may require access.
 
 ## Optional development tooling (D-194)
 The owner reports the following completed benchmark; these are owner-reported results, not measurements independently repeated by Codex:
@@ -40,5 +40,17 @@ The closure review removed private source links and example campaign identifiers
 
 Closure verification reran `.venv/bin/python manage.py check` and the full `.venv/bin/python manage.py test --verbosity 2` suite: system checks passed and all 9 tests passed. `.venv/bin/python -m pip check` reported no broken requirements; installed packages match the three pinned versions. Tracked paths and common credential patterns were reviewed, and the virtual environment, development database, private directory, backup archive and environment file were confirmed ignored. This review is not a guarantee against every possible secret.
 
-## Next authorized task
-M1 closure, including the merge, annotated tag and push, was explicitly authorized. Stop after closure; do not begin M2 without separate authorization.
+## Current authorized task
+M1 closure was completed. M2 implementation is authorized on its dedicated branch; stop for owner acceptance at the M2 checkpoint and do not begin M3 without separate authorization.
+
+## M2 implementation in progress — 2026-12-04
+Owner approved the seven M2 planning decisions and authorized implementation on `milestone-2-database-authentication`. Before changes the working tree was clean, the fixed local development SQLite file was zero bytes with no tables or migration history, and no existing database needed deletion or replacement. Initial account and trainer migrations have been applied to this development database. The final full run passed 26 tests, including the original 9; owner acceptance remains pending. No live data or original sources were accessed.
+
+### M2 validation and owner review
+
+- `.venv/bin/python manage.py migrate --noinput`: applied Django auth/contenttypes/sessions and initial accounts/trainers migrations to the pre-existing empty isolated development database. `showmigrations accounts trainers sessions` showed the initial migrations applied.
+- `.venv/bin/python manage.py check`: passed; `.venv/bin/python manage.py makemigrations --check --dry-run`: no changes; `.venv/bin/python -m pip check`: no broken requirements.
+- `.venv/bin/python manage.py test --verbosity 1`: 26 tests passed in the isolated in-memory test database, including the nine M1 tests.
+- Local server startup attempted on `127.0.0.1:8000` but the sandbox denied binding (`Operation not permitted`); no visual browser review was possible. Django's test client exercises the implemented forms and request flows, including CSRF. Owner manual review is still needed.
+- No live data or original sources accessed; no new dependency or production configuration introduced. The initial development database contains schema only; synthetic accounts may be created by the owner using README instructions.
+- Outstanding: owner M2 acceptance; final session expiry, trusted TLS, firewall and backups before real accounts; legacy identifiers/source mappings before migration; archived trainer restoration and Pokémon effects before dependent work. No M3 work is authorized.

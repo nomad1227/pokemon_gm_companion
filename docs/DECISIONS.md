@@ -200,4 +200,17 @@ Consolidated from the planning conversation. IDs preserved as previously recorde
 | D-194 | C | Optional local AI assistance as fallback; hosted Codex remains primary. Narrow tasks, separate branches, restricted permissions, shared specs/tests/checkpoints, Codex review of significant changes before merge, existing owner approval gates. Owner completed initial model benchmarks, prefers Qwen3.5:4b for further evaluation, and deferred autonomous local agent integration. Do not install additional models or development tools. No runtime dependency, mandatory cost or stack change. Results and limitations: PROGRESS. |
 
 ## Proposed decisions still open
-Five-second polling; terminal-first startup; precise module and schema boundaries; safe atomic concurrency implementation; character switcher/menus/tabs exact grouping; Save/Cancel permanent edits; exact visual tokens; one override mode/key and cascade/assignment behavior; archive restoration; historical event details; source classifications; temp HP, starting PP, invalid power behavior, capacity revocation reconciliation; backup retention/TLS/session expiry; print renderer/presets/mapping; performance targets. See PROGRESS. These are not confirmed by silence. No authorization to begin implementation.
+Five-second polling; terminal-first startup; precise module and schema boundaries; safe atomic concurrency implementation; character switcher/menus/tabs exact grouping; Save/Cancel permanent edits; exact visual tokens; one override mode/key and cascade/assignment behavior; archive restoration; historical event details; source classifications; temp HP, starting PP, invalid power behavior, capacity revocation reconciliation; backup retention/TLS/session expiry; print renderer/presets/mapping; performance targets. See PROGRESS. These are not confirmed by silence. M2 is authorized; subsequent milestones require separate authorization.
+
+## Milestone 2 decisions approved 2026-12-04
+
+| ID | Status | Decision |
+|---|---|---|
+| D-195 | C | Use a minimal `AbstractUser` custom account before initial authentication migrations, with small accounts and trainers applications and Django authentication and sessions. |
+| D-196 | C | M2 implements accounts, minimal trainers and sessions; defer Pokémon, reference and gameplay entities until their dependencies and field reviews. |
+| D-197 | C | Trainers require an owning account; GM can reassign them, and one account can own multiple trainers. |
+| D-198 | C | Archived trainers remain accessible to the GM and are hidden from players. Future restoration and effects on Pokémon remain open. |
+| D-199 | C | GM can revoke all sessions for a player account; development expiry is temporary, while final expiry and TLS await production security review. |
+| D-200 | C | Use stable internal IDs and determine the legacy identifier mapping after reviewing actual source identifiers. |
+| D-201 | C | Provide basic functional account and trainer management in M2; the full GM dashboard remains M5. |
+| D-202 | C | Normal account management cannot promote players or disable or strip permissions from the last active GM; revocation survives disablement and re-enablement. |

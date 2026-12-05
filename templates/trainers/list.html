@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if user.is_gm %}Trainer management{% else %}My trainers{% endif %}</h1>
+{% if user.is_gm %}<p><a href="{% url 'trainer_create' %}">Create trainer</a></p>{% endif %}
+<ul>{% for trainer in trainers %}<li><a href="{% url 'trainer_detail' trainer.pk %}">{{ trainer.name }}</a>{% if user.is_gm %} — {{ trainer.owner.username }}{% if trainer.archived %} — archived{% endif %}{% endif %}</li>{% empty %}<li>No trainers available.</li>{% endfor %}</ul>
+{% endblock %}
